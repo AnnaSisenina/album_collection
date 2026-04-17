@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Music Album Collection</title>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Album <span>Manager</span></h1>
+        <p>Add, view, and manage your music collection</p>
+      </header>
+
+      <!-- Open/close form -->
+      <div class="collapsible-section">
+        <div class="section-header" onclick="toggleNewAlbum()">
+          <h2>New Album</h2>
+          <span class="toggle-icon" id="toggle-icon">▼</span>
+        </div>
+        <div class="form-alert"></div>
+        <div
+          class="collapsible-content"
+          id="new-album-form"
+          style="display: none"
+        >
+          <form id="album-form" onsubmit="addAlbum(event)">
+            <label for="input-artist">Artist*:</label>
+            <input
+              type="text"
+              id="input-artist"
+              required
+              name="artist"
+              placeholder="e.g. The Beatles"
+            />
+
+            <label for="input-title">Title*:</label>
+            <input
+              type="text"
+              id="input-title"
+              required
+              name="title"
+              placeholder="e.g. Abbey Road"
+            />
+
+            <label for="input-year">Year:</label>
+            <input
+              type="number"
+              id="input-year"
+              name="year"
+              inputmode="numeric"
+              min="1900"
+              max="2100"
+            />
+
+            <label for="input-genre">Genre:</label>
+            <input
+              type="text"
+              id="input-genre"
+              name="genre"
+              placeholder="e.g. Rock"
+            />
+
+            <label for="input-tracks">Tracks:</label>
+            <input
+              type="number"
+              id="input-tracks"
+              name="tracks"
+              inputmode="numeric"
+              min="0"
+            />
+
+            <input type="submit" value="Submit" />
+          </form>
+        </div>
+      </div>
+
+      <!-- All Albums -->
+      <div class="albums-section">
+        <div class="section-title-main">All Albums</div>
+
+        <div class="filter-controls">
+          <div class="filter-row">
+            <select
+              id="filter-field"
+              class="filter-select"
+              onchange="toggleNumberRange()"
+            >
+              <option value="artist">Artist</option>
+              <option value="title">Album</option>
+              <option value="year">Year</option>
+              <option value="genre">Genre</option>
+              <option value="tracks">Tracks</option>
+            </select>
+            <input
+              type="text"
+              id="filter-value"
+              class="filter-input"
+              placeholder="Search..."
+            />
+            <div id="number-range" class="number-range" style="display: none">
+              <input
+                type="number"
+                id="number-min"
+                class="filter-input number-input"
+                placeholder="From"
+              />
+              <span class="number-separator">—</span>
+              <input
+                type="number"
+                id="number-max"
+                class="filter-input number-input"
+                placeholder="To"
+              />
+            </div>
+            <button class="btn-filter" onclick="applyFilter()">Search</button>
+            <button class="btn-filter-reset" onclick="resetFilter()">
+              Reset
+            </button>
+          </div>
+
+          <div class="sort-controls">
+            <span class="sort-label">Sort by:</span>
+            <button
+              class="sort-btn active"
+              data-sort="none"
+              onclick="setSort('none')"
+            >
+              Default
+            </button>
+            <button
+              class="sort-btn"
+              data-sort="artist"
+              onclick="setSort('artist')"
+            >
+              Artist
+            </button>
+            <button
+              class="sort-btn"
+              data-sort="title"
+              onclick="setSort('title')"
+            >
+              Album
+            </button>
+            <button class="sort-btn" data-sort="year" onclick="setSort('year')">
+              Year
+            </button>
+          </div>
+
+          <div class="fields-row">
+            <span class="sort-label">Show fields:</span>
+            <label class="field-checkbox"
+              ><input type="checkbox" value="artist" checked /> Artist</label
+            >
+            <label class="field-checkbox"
+              ><input type="checkbox" value="title" checked /> Album</label
+            >
+            <label class="field-checkbox"
+              ><input type="checkbox" value="year" checked /> Year</label
+            >
+            <label class="field-checkbox"
+              ><input type="checkbox" value="genre" checked /> Genre</label
+            >
+            <label class="field-checkbox"
+              ><input type="checkbox" value="tracks" checked /> Tracks</label
+            >
+          </div>
+        </div>
+
+        <div id="albums-container"></div>
+
+        <div class="pagination" id="pagination" style="display: none">
+          <button
+            class="page-btn"
+            id="btn-prev"
+            onclick="changePage(currentPage - 1)"
+          >
+            ← Prev
+          </button>
+          <div class="page-info">
+            <span id="page-current">1</span> / <span id="page-total">1</span>
+            <span class="page-count" id="page-count"></span>
+          </div>
+          <button
+            class="page-btn"
+            id="btn-next"
+            onclick="changePage(currentPage + 1)"
+          >
+            Next →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+
+      // Open/close New album form
+      function toggleNewAlbum() {
+        const form = document.getElementById("new-album-form");
+        const icon = document.getElementById("toggle-icon");
+
+        if (form.style.display === "none") {
+          form.style.display = "block";
+          icon.textContent = "▲";
+        } else {
+          form.style.display = "none";
+          icon.textContent = "▼";
+        }
+      }
+
+      const setNotification = (msg, type = "error") => {
+        formAlert = document.querySelector(".form-alert");
+        formAlert.textContent = msg;
+        formAlert.className = `form-alert show ${type}`;
+        setTimeout(() => {
+          formAlert.className = "form-alert";
+          formAlert.textContent = "";
+        }, 10000);
+      };
+
+      let currentSort = "none";
+      let currentFilter = { field: null, value: null };
+      let currentPage = 1;
+      const LIMIT = 10;
+
+      function changePage(page) {
+        currentPage = page;
+        displayAlbums();
+      }
+
+      function setSort(field) {
+        currentSort = field;
+        currentPage = 1;
+        document.querySelectorAll(".sort-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.sort === field);
+        });
+        displayAlbums();
+      }
+
+      function toggleNumberRange() {
+        const field = document.getElementById("filter-field").value;
+        document.getElementById("filter-value").style.display =
+          field === "year" || field === "tracks" ? "none" : "";
+        document.getElementById("number-range").style.display =
+          field === "year" || field === "tracks" ? "flex" : "none";
+      }
+
+      function applyFilter() {
+        const field = document.getElementById("filter-field").value;
+        if (field === "year" || field === "tracks") {
+          currentFilter = {
+            field,
+            numberMin: document.getElementById("number-min").value,
+            numberMax: document.getElementById("number-max").value,
+          };
+        } else {
+          const value = document.getElementById("filter-value").value.trim();
+          if (!value) return;
+          currentFilter = { field, value };
+        }
+        currentPage = 1;
+        displayAlbums();
+      }
+
+      function resetFilter() {
+        currentFilter = { field: null, value: null };
+        currentPage = 1;
+        document.getElementById("filter-value").value = "";
+        document.getElementById("number-min").value = "";
+        document.getElementById("number-max").value = "";
+        displayAlbums();
+      }
+
+      function getSelectedFields() {
+        return Array.from(
+          document.querySelectorAll(".fields-row input[type=checkbox]:checked"),
+        ).map((cb) => cb.value);
+      }
+
+      async function displayAlbums() {
+        try {
+          const params = new URLSearchParams();
+          if (currentSort !== "none") params.set("sort", currentSort);
+          if (
+            currentFilter.field === "year" ||
+            currentFilter.field === "tracks"
+          ) {
+            if (currentFilter.numberMin)
+              params.set(`${currentFilter.field}Min`, currentFilter.numberMin);
+            if (currentFilter.numberMax)
+              params.set(`${currentFilter.field}Max`, currentFilter.numberMax);
+          } else if (currentFilter.field && currentFilter.value) {
+            params.set(currentFilter.field, currentFilter.value);
+          }
+          const fields = getSelectedFields();
+          if (fields.length > 0) params.set("fields", fields.join(","));
+          params.set("page", currentPage);
+          params.set("limit", LIMIT);
+
+          const url = `/albums${params.toString() ? "?" + params.toString() : ""}`;
+          const response = await fetch(url);
+          const data = await response.json();
+
+          const albums = data.data || data;
+          const total = data.metadata?.total || albums.length;
+          const totalPages =
+            data.metadata?.totalPages || Math.ceil(total / LIMIT);
+
+          const allFields = ["artist", "title", "year", "genre", "tracks"];
+          document.getElementById("albums-container").innerHTML = albums
+            .map((alb) => {
+              const text = allFields
+                .filter((f) => alb[f] !== undefined)
+                .map((f) => alb[f])
+                .join(" - ");
+              return `<div class="album-item" id="album-${alb._id}">
+              <span class="album-text">${text}</span>
+              <div class="album-buttons">
+                <button class="btn-edit" onclick="editAlbum('${alb._id}')">Edit</button>
+                <button class="btn-delete" onclick="deleteAlbum('${alb._id}')">Delete</button>
+              </div>
+            </div>`;
+            })
+            .join("");
+
+          const pagination = document.getElementById("pagination");
+          if (totalPages > 1) {
+            pagination.style.display = "flex";
+            document.getElementById("page-current").textContent = currentPage;
+            document.getElementById("page-total").textContent = totalPages;
+            document.getElementById("page-count").textContent =
+              `(${total} albums)`;
+            document.getElementById("btn-prev").disabled = currentPage <= 1;
+            document.getElementById("btn-next").disabled =
+              currentPage >= totalPages;
+          } else {
+            pagination.style.display = "none";
+          }
+        } catch (error) {
+          console.error("Error:", error);
+        }
+      }
+
+      async function addAlbum(event) {
+        event.preventDefault();
+        const albumData = {
+          artist: document.getElementById("input-artist").value,
+          title: document.getElementById("input-title").value,
+          year: document.getElementById("input-year").value || undefined,
+          genre: document.getElementById("input-genre").value || undefined,
+          tracks: document.getElementById("input-tracks").value || undefined,
+        };
+
+        try {
+          const response = await fetch("/albums", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(albumData),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            return setNotification(data.error, "error");
+          }
+
+          document.getElementById("album-form").reset();
+          displayAlbums();
+          setNotification("Album added successfully!", "success");
+          document.getElementById("new-album-form").style.display = "none";
+          document.getElementById("toggle-icon").textContent = "▼";
+        } catch (error) {
+          console.error("Error:", error);
+          setNotification("Network error. Please try again.", "error");
+        }
+      }
+
+      async function deleteAlbum(id) {
+        try {
+          const response = await fetch(`/albums/${id}?debug=true`, {
+            method: "DELETE",
+            headers: {
+              "Content-Type": "application/json",
+            },
+          });
+          if (!response.ok) {
+            const data = await response.json();
+            return setNotification(data.error, "error");
+          }
+
+          displayAlbums();
+          setNotification("Album deleted successfully!", "success");
+        } catch (error) {
+          console.error("Error:", error);
+          setNotification("Network error. Please try again.", "error");
+        }
+      }
+
+      function editAlbum(id) {
+        const albumDiv = document.getElementById(`album-${id}`);
+        const textSpan = albumDiv.querySelector(".album-text");
+        const currentText = textSpan.textContent.split(" - ");
+
+        textSpan.innerHTML = `
+      <input type="text" id="edit-artist-${id}" value="${currentText[0].trim()}" placeholder="Artist" />
+      <input type="text" id="edit-title-${id}" value="${currentText[1].trim()}" placeholder="Title" />
+      <input type="number" id="edit-year-${id}" value="${currentText[2].trim()}" placeholder="Year" />
+      <input type="text" id="edit-genre-${id}" value="${currentText[3].trim()}" placeholder="Genre" />
+      <input type="number" id="edit-tracks-${id}" value="${currentText[4].trim()}" placeholder="Tracks" />
+    `;
+
+        albumDiv.querySelector(".album-buttons").innerHTML = `
+      <button class="btn-save" onclick="saveAlbum('${id}')">Save</button>
+      <button class="btn-cancel" onclick="displayAlbums()">Cancel</button>
+    `;
+      }
+
+      async function saveAlbum(id) {
+        const updatedAlbum = {
+          artist: document.getElementById(`edit-artist-${id}`).value,
+          title: document.getElementById(`edit-title-${id}`).value,
+          year: document.getElementById(`edit-year-${id}`).value || undefined,
+          genre: document.getElementById(`edit-genre-${id}`).value || undefined,
+          tracks:
+            document.getElementById(`edit-tracks-${id}`).value || undefined,
+        };
+
+        try {
+          const response = await fetch(`/albums/${id}`, {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(updatedAlbum),
+          });
+
+          if (!response.ok) {
+            const data = await response.json();
+            return setNotification(data.error, "error");
+          }
+
+          displayAlbums();
+          setNotification("Album changed successfully!", "success");
+        } catch (error) {
+          console.error("Error:", error);
+          setNotification("Network error. Please try again.", "error");
+        }
+      }
+
+      displayAlbums();
+    </script>
+  </body>
+</html>

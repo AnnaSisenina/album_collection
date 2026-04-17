@@ -1,0 +1,671 @@
+/* ─── Variables ─── */
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface-hover: #222636;
+  --accent: #e8c84a;
+  --accent-dim: rgba(232, 200, 74, 0.12);
+  --text: #ecedf0;
+  --text-muted: #6b7280;
+  --border: #2a2e3d;
+  --red: #e05454;
+  --red-dim: rgba(224, 84, 84, 0.15);
+  --green: #4ade80;
+  --green-dim: rgba(74, 222, 128, 0.15);
+  --blue: #60a5fa;
+  --blue-dim: rgba(96, 165, 250, 0.15);
+  --gray: #9ca3af;
+  --gray-dim: rgba(156, 163, 175, 0.15);
+  --radius: 12px;
+}
+
+/* ─── Reset ─── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ─── Body ─── */
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 50px 20px;
+  line-height: 1.5;
+}
+
+/* ─── Container ─── */
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+/* ─── Header ─── */
+header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+
+header h1 span {
+  color: var(--accent);
+}
+
+header p {
+  color: var(--text-muted);
+  margin-top: 6px;
+  font-size: 0.92rem;
+}
+
+/* ─── Form Card ─── */
+form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 44px;
+}
+
+form h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  color: var(--accent);
+  margin-bottom: 22px;
+  font-weight: 600;
+}
+
+/* ─── Labels ─── */
+label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  margin-top: 16px;
+  font-weight: 500;
+}
+
+label:first-of-type {
+  margin-top: 0;
+}
+
+/* ─── Inputs ─── */
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  border-color: var(--accent);
+}
+
+input[type="text"]::placeholder,
+input[type="number"]::placeholder {
+  color: var(--text-muted);
+}
+
+/* ─── Hide <br> — spacing handled by label margin ─── */
+br {
+  display: none;
+}
+
+/* ─── Submit Button ─── */
+input[type="submit"] {
+  margin-top: 24px;
+  width: 100%;
+  background: var(--accent);
+  color: #0f1117;
+  border: none;
+  border-radius: 8px;
+  padding: 11px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+input[type="submit"]:hover {
+  opacity: 0.85;
+}
+
+input[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+/* ─── Form Alert ─── */
+.form-alert {
+  display: block;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: var(--red-dim);
+  color: var(--red);
+  border: 1px solid var(--red);
+  min-height: 20px;
+  transition: opacity 0.2s;
+}
+
+.form-alert:empty {
+  display: none;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+/* form-alert success*/
+.form-alert.success {
+  background: var(--green-dim);
+  color: var(--green);
+  border-color: var(--green);
+}
+
+/* ─── Filter Controls ─── */
+.filter-controls {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.fields-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.field-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin: 0;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.field-checkbox:hover {
+  color: var(--text);
+}
+
+.field-checkbox input[type="checkbox"] {
+  all: revert;
+  accent-color: var(--accent);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.number-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.number-input {
+  width: 90px;
+  flex: none;
+}
+
+.number-separator {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.filter-select {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.filter-select:focus {
+  border-color: var(--accent);
+}
+
+.filter-input {
+  flex: 1;
+  min-width: 140px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.filter-input:focus {
+  border-color: var(--accent);
+}
+
+.filter-input::placeholder {
+  color: var(--text-muted);
+}
+
+.btn-filter {
+  background: var(--accent);
+  color: #0f1117;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-filter:hover { opacity: 0.85; }
+
+.btn-filter-reset {
+  background: var(--gray-dim);
+  color: var(--gray);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-filter-reset:hover {
+  background: rgba(156, 163, 175, 0.25);
+  border-color: var(--gray);
+}
+
+/* ─── Sort Controls ─── */
+.sort-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.sort-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.sort-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sort-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.sort-btn.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ─── Section Title ─── */
+.section-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+/* ─── Albums Container ─── */
+#albums-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ─── Album Item ─── */
+.album-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.9rem;
+  color: var(--text);
+  transition: background 0.2s, border-color 0.2s;
+  animation: fadeIn 0.3s ease;
+}
+
+.album-item:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-dim);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Album Text ─── */
+.album-text {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ─── Inline Edit Inputs ─── */
+.album-text input {
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  outline: none;
+  min-width: 80px;
+  max-width: 140px;
+}
+
+.album-text input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-dim);
+}
+
+.album-text input::placeholder {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* ─── Album Buttons Container ─── */
+.album-buttons {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ─── Button Base Styles ─── */
+.btn-edit,
+.btn-delete,
+.btn-save,
+.btn-cancel {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s, transform 0.1s;
+}
+
+.btn-edit:active,
+.btn-delete:active,
+.btn-save:active,
+.btn-cancel:active {
+  transform: scale(0.96);
+}
+
+/* ─── Edit Button ─── */
+.btn-edit {
+  background: var(--green-dim);
+  color: var(--green);
+}
+
+.btn-edit:hover {
+  background: rgba(74, 222, 128, 0.25);
+  border-color: var(--green);
+}
+
+/* ─── Delete Button ─── */
+.btn-delete {
+  background: var(--red-dim);
+  color: var(--red);
+}
+
+.btn-delete:hover {
+  background: rgba(224, 84, 84, 0.25);
+  border-color: var(--red);
+}
+
+/* ─── Save Button ─── */
+.btn-save {
+  background: var(--blue-dim);
+  color: var(--blue);
+}
+
+.btn-save:hover {
+  background: rgba(96, 165, 250, 0.25);
+  border-color: var(--blue);
+}
+
+/* ─── Cancel Button ─── */
+.btn-cancel {
+  background: var(--gray-dim);
+  color: var(--gray);
+}
+
+.btn-cancel:hover {
+  background: rgba(156, 163, 175, 0.25);
+  border-color: var(--gray);
+}
+
+/* ─── Pagination ─── */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.page-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.page-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.page-info {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-info #page-current {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.page-count {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ─── Responsive Design ─── */
+@media (max-width: 640px) {
+  .album-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .album-buttons {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .album-text {
+    width: 100%;
+  }
+
+  .album-text input {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+/* ─── Collapsible Section ─── */
+.collapsible-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 44px;
+  overflow: hidden;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  cursor: pointer;
+  transition: background 0.2s;
+  user-select: none;
+}
+
+.section-header:hover {
+  background: var(--surface-hover);
+}
+
+.section-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0;
+}
+
+.toggle-icon {
+  font-size: 0.9rem;
+  color: var(--accent);
+  transition: transform 0.3s;
+}
+
+.collapsible-content {
+  padding: 0 28px 28px 28px;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Albums Section ─── */
+.albums-section {
+  margin-top: 20px;
+}
+
+.section-title-main {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 24px;
+  text-align: center;
+  position: relative;
+}
+
+.section-title-main::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--accent);
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+
+.collapsible-content form {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+}

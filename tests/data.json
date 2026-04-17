@@ -1,0 +1,16 @@
+[
+  {
+    "artist": "test album",
+    "title": "test",
+    "year": 2025,
+    "genre": "Pop",
+    "tracks": 11
+  },
+  {
+    "artist": "test album 2",
+    "title": "test 2",
+    "year": 2025,
+    "genre": "Pop",
+    "tracks": 22
+  }
+]

@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="6" failures="0" errors="0" time="2647.526">
+    <testsuite name="tests/albums_api.test.js" timestamp="2026-04-17T08:22:19.432Z" hostname="LAPTOP-7DPC5933" tests="6" failures="0" errors="0" skipped="0" time="4.672">
+        <testcase classname="tests/albums_api.test.js" name="Albums tests &gt; albums returned as json" time="1.19">
+            <system-out>
+[0;36mMongoose:[0m Albums.deleteMany({}, {})
+
+[0;36mMongoose:[0m users.createIndex({ email: [33m1[39m }, { unique: [33mtrue[39m })
+
+[0;36mMongoose:[0m users.deleteMany({}, {})
+
+2026-04-17T08:22:14.935Z - POST /auth/register
+[0;36mMongoose:[0m users.findOne({ email: [32m&apos;test@test.com&apos;[39m }, {})
+
+[0;36mMongoose:[0m users.insertOne({ name: [32m&apos;test&apos;[39m, email: [32m&apos;test@test.com&apos;[39m, password: [32m&apos;$2b$10$3igMM8IG.HQc5uHvMCM6fu1uH0Rs8rmTGno116CTj01TjjxkDfrTi&apos;[39m, role: [32m&apos;user&apos;[39m, _id: ObjectId(&quot;69e1edb6cb684433722f5773&quot;), __v: [33m0[39m}, {})
+
+2026-04-17T08:22:15.211Z - POST /auth/login
+[0;36mMongoose:[0m users.findOne({ email: [32m&apos;test@test.com&apos;[39m }, {})
+
+2026-04-17T08:22:15.615Z - POST /albums
+
+[0;36mMongoose:[0m Albums.findOne({ artist: [31m/^test album$/i[39m, title: [31m/^test$/i[39m, _id: { [32m&apos;$ne&apos;[39m: ObjectId(&quot;69e1edb7cb684433722f5777&quot;) }}, {})
+
+[0;36mMongoose:[0m Albums.insertOne({ artist: [32m&apos;test album&apos;[39m, title: [32m&apos;test&apos;[39m, year: [33m2025[39m, genre: [32m&apos;Pop&apos;[39m, tracks: [33m11[39m, user: ObjectId(&quot;69e1edb6cb684433722f5773&quot;), _id: ObjectId(&quot;69e1edb7cb684433722f5777&quot;), __v: [33m0[39m}, {})
+
+2026-04-17T08:22:15.726Z - POST /albums
+
+[0;36mMongoose:[0m Albums.findOne({ artist: [31m/^test album 2$/i[39m, title: [31m/^test 2$/i[39m, _id: { [32m&apos;$ne&apos;[39m: ObjectId(&quot;69e1edb7cb684433722f577a&quot;) }}, {})
+
+[0;36mMongoose:[0m Albums.insertOne({ artist: [32m&apos;test album 2&apos;[39m, title: [32m&apos;test 2&apos;[39m, year: [33m2025[39m, genre: [32m&apos;Pop&apos;[39m, tracks: [33m22[39m, user: ObjectId(&quot;69e1edb6cb684433722f5773&quot;), _id: ObjectId(&quot;69e1edb7cb684433722f577a&quot;), __v: [33m0[39m}, {})
+
+2026-04-17T08:22:15.832Z - GET /albums
+
+[0;36mMongoose:[0m Albums.find({}, { sort: {}, skip: [33m0[39m, limit: [33m10[39m })
+
+[0;36mMongoose:[0m Albums.countDocuments({}, {})
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/albums_api.test.js" name="Albums tests &gt; album is added by authorized user" time="0.76">
+            <system-out>
+[0;36mMongoose:[0m Albums.deleteMany({}, {})
+
+[0;36mMongoose:[0m users.deleteMany({}, {})
+
+2026-04-17T08:22:15.942Z - POST /auth/register
+[0;36mMongoose:[0m users.findOne({ email: [32m&apos;test@test.com&apos;[39m }, {})
+
+[0;36mMongoose:[0m users.insertOne({ name: [32m&apos;test&apos;[39m, email: [32m&apos;test@test.com&apos;[39m, password: [32m&apos;$2b$10$Tfhgf571a3kyWlez7m62mOHc1niAqpj0YJB5UN6YKUR5hlR/DOKDy&apos;[39m, role: [32m&apos;user&apos;[39m, _id: ObjectId(&quot;69e1edb7cb684433722f5781&quot;), __v: [33m0[39m}, {})
+
+2026-04-17T08:22:16.101Z - POST /auth/login
+[0;36mMongoose:[0m users.findOne({ email: [32m&apos;test@test.com&apos;[39m }, {})
+
+2026-04-17T08:22:16.307Z - POST /albums
+
+[0;36mMongoose:[0m Albums.findOne({ artist: [31m/^test album$/i[39m, title: [31m/^test$/i[39m, _id: { [32m&apos;$ne&apos;[39m: ObjectId(&quot;69e1edb8cb684433722f5785&quot;) }}, {})
+
+[0;36mMongoose:[0m Albums.insertOne({ artist: [32m&apos;test album&apos;[39m, title: [32m&apos;test&apos;[39m, year: [33m2025[39m, genre: [32m&apos;Pop&apos;[39m, tracks: [33m11[39m, user: ObjectId(&quot;69e1edb7cb684433722f5781&quot;), _id: ObjectId(&quot;69e1edb8cb684433722f5785&quot;), __v: [33m0[39m}, {})
+
+2026-04-17T08:22:16.397Z - POST /albums
+
+[0;36mMongoose:[0m Albums.findOne({ artist: [31m/^test album 2$/i[39m, title: [31m/^test 2$/i[39m, _id: { [32m&apos;$ne&apos;[39m: ObjectId(&quot;69e1edb8cb684433722f5788&quot;) }}, {})
+
+[0;36mMongoose:[0m Albums.insertOne({ artist: [32m&apos;test album 2&apos;[39m, title: [32m&apos;test 2&apos;[39m, year: [33m2025[39m, genre: [32m&apos;Pop&apos;[39m, tracks: [33m22[39m, user: ObjectId(&quot;69e1edb7cb684433722f5781&quot;), _id: ObjectId(&quot;69e1edb8cb684433722f5788&quot;), __v: [33m0[39m}, {})
+
+2026-04-17T08:22:16.487Z - POST /albums
+
+[0;36mMongoose:[0m Albums.findOne({ artist: [31m/^test album 3$/i[39m, title: [31m/^test$/i[39m, _id: { [32m&apos;$ne&apos;[39m: ObjectId(&quot;69e1edb8cb684433722f578b&quot;) }}, {})
+
+[0;36mMongoose:[0m Albums.insertOne({ artist: [32m&apos;test album 3&apos;[39m, title: [32m&apos;test&apos;[39m, year: [33m2026[39m, genre: [32m&apos;Pop&apos;[39m, tracks: [33m13[39m, user: ObjectId(&quot;69e1edb7cb684433722f5781&quot;), _id: ObjectId(&quot;69e1edb8cb684433722f578b&quot;), __v: [33m0[39m}, {})
+
+2026-04-17T08:22:16.602Z - GET /albums
+
+[0;36mMongoose:[0m Albums.find({}, { sort: {}, skip: [33m0[39m, limit: [33m10[39m })
+
+[0;36mMongoose:[0m Albums.countDocuments({}, {})
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/albums_api.test.js" name="Albums tests &gt; album is not added by unauthorized user" time="0.625">
+            <system-out>
+[0;36mMongoose:[0m Albums.deleteMany({}, {})
+
+[0;36mMongoose:[0m users.deleteMany({}, {})
+
+2026-04-17T08:22:16.703Z - POST /auth/register
+[0;36mMongoose:[0m users.findOne({ email: [32m&apos;test@test.com&apos;[39m }, {})
+
+[0;36mMongoose:[0m users.insertOne({ name: [32m&apos;test&apos;[39m, email: [32m&apos;test@test.com&apos;[39m, password: [32m&apos;$2b$10$hfoGcdRFNpU7SPpnSLbwSOon6k9q/4AS8uDlh1GfPUoIMXZngUmPS&apos;[39m, role: [32m&apos;user&apos;[39m, _id: ObjectId(&quot;69e1edb8cb684433722f5792&quot;), __v: [33m0[39m}, {})
+
+2026-04-17T08:22:16.862Z - POST /auth/login
+[0;36mMongoose:[0m users.findOne({ email: [32m&apos;test@test.com&apos;[39m }, {})
+
+2026-04-17T08:22:17.053Z - POST /albums
+
+[0;36mMongoose:[0m Albums.findOne({ artist: [31m/^test album$/i[39m, title: [31m/^test$/i[39m, _id: { [32m&apos;$ne&apos;[39m: ObjectId(&quot;69e1edb9cb684433722f5796&quot;) }}, {})
+
+[0;36mMongoose:[0m Albums.insertOne({ artist: [32m&apos;test album&apos;[39m, title: [32m&apos;test&apos;[39m, year: [33m2025[39m, genre: [32m&apos;Pop&apos;[39m, tracks: [33m11[39m, user: ObjectId(&quot;69e1edb8cb684433722f5792&quot;), _id: ObjectId(&quot;69e1edb9cb684433722f5796&quot;), __v: [33m0[39m}, {})
+
+2026-04-17T08:22:17.140Z - POST /albums
+
+[0;36mMongoose:[0m Albums.findOne({ artist: [31m/^test album 2$/i[39m, title: [31m/^test 2$/i[39m, _id: { [32m&apos;$ne&apos;[39m: ObjectId(&quot;69e1edb9cb684433722f5799&quot;) }}, {})
+
+[0;36mMongoose:[0m Albums.insertOne({ artist: [32m&apos;test album 2&apos;[39m, title: [32m&apos;test 2&apos;[39m, year: [33m2025[39m, genre: [32m&apos;Pop&apos;[39m, tracks: [33m22[39m, user: ObjectId(&quot;69e1edb8cb684433722f5792&quot;), _id: ObjectId(&quot;69e1edb9cb684433722f5799&quot;), __v: [33m0[39m}, {})
+
+2026-04-17T08:22:17.226Z - POST /albums
+UnauthenticatedError: Please log in to continue
+    at authUser [90m(C:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mmiddleware\auth.js:8:9[90m)[39m
+    at Layer.handleRequest [90m(C:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mnode_modules\[4mrouter[24m\lib\layer.js:152:17[90m)[39m
+    at next [90m(C:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mnode_modules\[4mrouter[24m\lib\route.js:157:13[90m)[39m
+    at Route.dispatch [90m(C:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mnode_modules\[4mrouter[24m\lib\route.js:117:3[90m)[39m
+    at handle [90m(C:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mnode_modules\[4mrouter[24m\index.js:435:11[90m)[39m
+    at Layer.handleRequest [90m(C:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mnode_modules\[4mrouter[24m\lib\layer.js:152:17[90m)[39m
+    at [90mC:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mnode_modules\[4mrouter[24m\index.js:295:15
+    at processParams [90m(C:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mnode_modules\[4mrouter[24m\index.js:582:12[90m)[39m
+    at next [90m(C:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mnode_modules\[4mrouter[24m\index.js:291:5[90m)[39m
+    at Function.handle [90m(C:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mnode_modules\[4mrouter[24m\index.js:186:3[90m)[39m {
+  statusCode: [33m401[39m
+}
+
+2026-04-17T08:22:17.236Z - GET /albums
+[0;36mMongoose:[0m Albums.find({}, { sort: {}, skip: [33m0[39m, limit: [33m10[39m })
+
+[0;36mMongoose:[0m Albums.countDocuments({}, {})
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/albums_api.test.js" name="Albums tests &gt; album is removed by authorized user" time="0.755">
+            <system-out>
+[0;36mMongoose:[0m Albums.deleteMany({}, {})
+
+[0;36mMongoose:[0m users.deleteMany({}, {})
+
+2026-04-17T08:22:17.323Z - POST /auth/register
+[0;36mMongoose:[0m users.findOne({ email: [32m&apos;test@test.com&apos;[39m }, {})
+
+[0;36mMongoose:[0m users.insertOne({ name: [32m&apos;test&apos;[39m, email: [32m&apos;test@test.com&apos;[39m, password: [32m&apos;$2b$10$2Vh4.GOQNmfz.S1EpEpMeuq6Rm.20QHf.wQjyAOftjI.NyYQBkdLC&apos;[39m, role: [32m&apos;user&apos;[39m, _id: ObjectId(&quot;69e1edb9cb684433722f57a0&quot;), __v: [33m0[39m}, {})
+
+2026-04-17T08:22:17.478Z - POST /auth/login
+[0;36mMongoose:[0m users.findOne({ email: [32m&apos;test@test.com&apos;[39m }, {})
+
+2026-04-17T08:22:17.668Z - POST /albums
+
+[0;36mMongoose:[0m Albums.findOne({ artist: [31m/^test album$/i[39m, title: [31m/^test$/i[39m, _id: { [32m&apos;$ne&apos;[39m: ObjectId(&quot;69e1edb9cb684433722f57a4&quot;) }}, {})
+
+[0;36mMongoose:[0m Albums.insertOne({ artist: [32m&apos;test album&apos;[39m, title: [32m&apos;test&apos;[39m, year: [33m2025[39m, genre: [32m&apos;Pop&apos;[39m, tracks: [33m11[39m, user: ObjectId(&quot;69e1edb9cb684433722f57a0&quot;), _id: ObjectId(&quot;69e1edb9cb684433722f57a4&quot;), __v: [33m0[39m}, {})
+
+2026-04-17T08:22:17.755Z - POST /albums
+
+[0;36mMongoose:[0m Albums.findOne({ artist: [31m/^test album 2$/i[39m, title: [31m/^test 2$/i[39m, _id: { [32m&apos;$ne&apos;[39m: ObjectId(&quot;69e1edb9cb684433722f57a7&quot;) }}, {})
+
+[0;36mMongoose:[0m Albums.insertOne({ artist: [32m&apos;test album 2&apos;[39m, title: [32m&apos;test 2&apos;[39m, year: [33m2025[39m, genre: [32m&apos;Pop&apos;[39m, tracks: [33m22[39m, user: ObjectId(&quot;69e1edb9cb684433722f57a0&quot;), _id: ObjectId(&quot;69e1edb9cb684433722f57a7&quot;), __v: [33m0[39m}, {})
+
+2026-04-17T08:22:17.836Z - GET /albums
+[0;36mMongoose:[0m Albums.find({}, { sort: {}, skip: [33m0[39m, limit: [33m10[39m })
+
+[0;36mMongoose:[0m Albums.countDocuments({}, {})
+
+2026-04-17T08:22:17.881Z - DELETE /albums/69e1edb9cb684433722f57a4?debug=true
+
+[0;36mMongoose:[0m Albums.findOne({ _id: ObjectId(&quot;69e1edb9cb684433722f57a4&quot;) }, {})
+
+[0;36mMongoose:[0m Albums.findOneAndDelete({ _id: ObjectId(&quot;69e1edb9cb684433722f57a4&quot;) }, {})
+
+2026-04-17T08:22:17.966Z - GET /albums
+
+[0;36mMongoose:[0m Albums.find({}, { sort: {}, skip: [33m0[39m, limit: [33m10[39m })
+
+[0;36mMongoose:[0m Albums.countDocuments({}, {})
+
+2026-04-17T08:22:18.008Z - GET /albums/69e1edb9cb684433722f57a4
+
+[0;36mMongoose:[0m Albums.findOne({ _id: ObjectId(&quot;69e1edb9cb684433722f57a4&quot;) }, {})
+
+APIError: Album not found
+    at getAlbumById [90m(C:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mcontrollers\albums.js:83:11[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:105:5)[39m {
+  statusCode: [33m404[39m
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/albums_api.test.js" name="Albums tests &gt; non-existent album returns 404" time="0.706">
+            <system-out>
+[0;36mMongoose:[0m Albums.deleteMany({}, {})
+
+[0;36mMongoose:[0m users.deleteMany({}, {})
+
+2026-04-17T08:22:18.078Z - POST /auth/register
+[0;36mMongoose:[0m users.findOne({ email: [32m&apos;test@test.com&apos;[39m }, {})
+
+[0;36mMongoose:[0m users.insertOne({ name: [32m&apos;test&apos;[39m, email: [32m&apos;test@test.com&apos;[39m, password: [32m&apos;$2b$10$XubActZ5ViSFpRASIWn/GeBFaKZgJmw/ZnTSsqF3xdMK/uWiogDTO&apos;[39m, role: [32m&apos;user&apos;[39m, _id: ObjectId(&quot;69e1edbacb684433722f57b3&quot;), __v: [33m0[39m}, {})
+
+2026-04-17T08:22:18.264Z - POST /auth/login
+[0;36mMongoose:[0m users.findOne({ email: [32m&apos;test@test.com&apos;[39m }, {})
+
+2026-04-17T08:22:18.459Z - POST /albums
+
+[0;36mMongoose:[0m Albums.findOne({ artist: [31m/^test album$/i[39m, title: [31m/^test$/i[39m, _id: { [32m&apos;$ne&apos;[39m: ObjectId(&quot;69e1edbacb684433722f57b7&quot;) }}, {})
+
+[0;36mMongoose:[0m Albums.insertOne({ artist: [32m&apos;test album&apos;[39m, title: [32m&apos;test&apos;[39m, year: [33m2025[39m, genre: [32m&apos;Pop&apos;[39m, tracks: [33m11[39m, user: ObjectId(&quot;69e1edbacb684433722f57b3&quot;), _id: ObjectId(&quot;69e1edbacb684433722f57b7&quot;), __v: [33m0[39m}, {})
+
+2026-04-17T08:22:18.543Z - POST /albums
+
+[0;36mMongoose:[0m Albums.findOne({ artist: [31m/^test album 2$/i[39m, title: [31m/^test 2$/i[39m, _id: { [32m&apos;$ne&apos;[39m: ObjectId(&quot;69e1edbacb684433722f57ba&quot;) }}, {})
+
+[0;36mMongoose:[0m Albums.insertOne({ artist: [32m&apos;test album 2&apos;[39m, title: [32m&apos;test 2&apos;[39m, year: [33m2025[39m, genre: [32m&apos;Pop&apos;[39m, tracks: [33m22[39m, user: ObjectId(&quot;69e1edbacb684433722f57b3&quot;), _id: ObjectId(&quot;69e1edbacb684433722f57ba&quot;), __v: [33m0[39m}, {})
+
+2026-04-17T08:22:18.634Z - DELETE /albums/69e1edbacb684433722f57bd?debug=true
+
+[0;36mMongoose:[0m Albums.findOne({ _id: ObjectId(&quot;69e1edbacb684433722f57bd&quot;) }, {})
+
+APIError: Album not found
+    at deleteAlbum [90m(C:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mcontrollers\albums.js:142:11[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:105:5)[39m {
+  statusCode: [33m404[39m
+}
+
+2026-04-17T08:22:18.695Z - GET /albums
+
+[0;36mMongoose:[0m Albums.find({}, { sort: {}, skip: [33m0[39m, limit: [33m10[39m })
+
+[0;36mMongoose:[0m Albums.countDocuments({}, {})
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/albums_api.test.js" name="Albums tests &gt; album is not removed by unauthorized user" time="0.633">
+            <system-out>
+[0;36mMongoose:[0m Albums.deleteMany({}, {})
+
+[0;36mMongoose:[0m users.deleteMany({}, {})
+
+2026-04-17T08:22:18.782Z - POST /auth/register
+[0;36mMongoose:[0m users.findOne({ email: [32m&apos;test@test.com&apos;[39m }, {})
+
+[0;36mMongoose:[0m users.insertOne({ name: [32m&apos;test&apos;[39m, email: [32m&apos;test@test.com&apos;[39m, password: [32m&apos;$2b$10$gAuaAT65giALUqDmfmnJ3.1aKK4/MMK./fpQxQkApETPejljoygnq&apos;[39m, role: [32m&apos;user&apos;[39m, _id: ObjectId(&quot;69e1edbacb684433722f57c3&quot;), __v: [33m0[39m}, {})
+
+2026-04-17T08:22:18.934Z - POST /auth/login
+[0;36mMongoose:[0m users.findOne({ email: [32m&apos;test@test.com&apos;[39m }, {})
+
+2026-04-17T08:22:19.120Z - POST /albums
+
+[0;36mMongoose:[0m Albums.findOne({ artist: [31m/^test album$/i[39m, title: [31m/^test$/i[39m, _id: { [32m&apos;$ne&apos;[39m: ObjectId(&quot;69e1edbbcb684433722f57c7&quot;) }}, {})
+
+[0;36mMongoose:[0m Albums.insertOne({ artist: [32m&apos;test album&apos;[39m, title: [32m&apos;test&apos;[39m, year: [33m2025[39m, genre: [32m&apos;Pop&apos;[39m, tracks: [33m11[39m, user: ObjectId(&quot;69e1edbacb684433722f57c3&quot;), _id: ObjectId(&quot;69e1edbbcb684433722f57c7&quot;), __v: [33m0[39m}, {})
+
+2026-04-17T08:22:19.205Z - POST /albums
+
+[0;36mMongoose:[0m Albums.findOne({ artist: [31m/^test album 2$/i[39m, title: [31m/^test 2$/i[39m, _id: { [32m&apos;$ne&apos;[39m: ObjectId(&quot;69e1edbbcb684433722f57ca&quot;) }}, {})
+
+[0;36mMongoose:[0m Albums.insertOne({ artist: [32m&apos;test album 2&apos;[39m, title: [32m&apos;test 2&apos;[39m, year: [33m2025[39m, genre: [32m&apos;Pop&apos;[39m, tracks: [33m22[39m, user: ObjectId(&quot;69e1edbacb684433722f57c3&quot;), _id: ObjectId(&quot;69e1edbbcb684433722f57ca&quot;), __v: [33m0[39m}, {})
+
+2026-04-17T08:22:19.286Z - GET /albums
+
+[0;36mMongoose:[0m Albums.find({}, { sort: {}, skip: [33m0[39m, limit: [33m10[39m })
+
+[0;36mMongoose:[0m Albums.countDocuments({}, {})
+
+2026-04-17T08:22:19.327Z - DELETE /albums/69e1edbbcb684433722f57c7?debug=true
+UnauthenticatedError: Please log in to continue
+    at authUser [90m(C:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mmiddleware\auth.js:8:9[90m)[39m
+    at Layer.handleRequest [90m(C:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mnode_modules\[4mrouter[24m\lib\layer.js:152:17[90m)[39m
+    at next [90m(C:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mnode_modules\[4mrouter[24m\lib\route.js:157:13[90m)[39m
+    at Route.dispatch [90m(C:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mnode_modules\[4mrouter[24m\lib\route.js:117:3[90m)[39m
+    at handle [90m(C:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mnode_modules\[4mrouter[24m\index.js:435:11[90m)[39m
+    at Layer.handleRequest [90m(C:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mnode_modules\[4mrouter[24m\lib\layer.js:152:17[90m)[39m
+    at [90mC:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mnode_modules\[4mrouter[24m\index.js:295:15
+    at param [90m(C:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mnode_modules\[4mrouter[24m\index.js:600:14[90m)[39m
+    at param [90m(C:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mnode_modules\[4mrouter[24m\index.js:610:14[90m)[39m
+    at processParams [90m(C:\Users\sisen\Documents\JAMK\backend\backend-exercises-AG1932\E08\Task\[39mnode_modules\[4mrouter[24m\index.js:664:3[90m)[39m {
+  statusCode: [33m401[39m
+}
+
+2026-04-17T08:22:19.333Z - GET /albums
+
+[0;36mMongoose:[0m Albums.find({}, { sort: {}, skip: [33m0[39m, limit: [33m10[39m })
+
+[0;36mMongoose:[0m Albums.countDocuments({}, {})
+
+            </system-out>
+        </testcase>
+    </testsuite>
+</testsuites>
